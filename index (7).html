@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BidForge AI — Solicitation Requirement Checklist</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--navy:#1e3a8a;--red:#b91c1c;--amber:#b45309;--green:#047857}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:8px}
+.brand{font-weight:800;font-size:17px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+main{display:grid;grid-template-columns:minmax(280px,34%) 1fr;gap:20px;padding:20px;max-width:1400px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+h1{font-size:16px;margin:0 0 6px}
+.muted{color:var(--muted);font-size:13px}
+.btn{padding:7px 12px;border:1px solid #cbd5e1;background:#fff;border-radius:7px;cursor:pointer;font:inherit;font-size:13px}
+.btn:hover{background:#f1f5f9}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.wide{width:100%;padding:11px;margin-top:10px;font-weight:600}
+.dropzone{border:1.5px dashed #94a3b8;border-radius:8px;padding:14px;text-align:center;cursor:pointer;margin:12px 0;background:#f8fafc}
+textarea,input,select{font:inherit;font-size:13px;border:1px solid #cbd5e1;border-radius:6px;padding:7px 9px;width:100%;background:#fff}
+textarea{min-height:150px;resize:vertical}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+.notice{margin-top:10px;padding:9px 11px;border-radius:7px;font-size:13px;white-space:pre-line}
+.notice.error{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.notice.info{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
+.notice.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.hidden{display:none !important}
+.disclaimer{background:#fffbeb;border-bottom:1px solid #fde68a;color:#78350f;padding:8px 20px;font-size:12.5px}
+.dialog.help{max-width:720px}.dialog.help h3{font-size:14px;margin:14px 0 4px}.dialog.help ul{padding-left:18px;margin:4px 0}.dialog.help li{margin-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat .label{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+.stat .value{font-size:19px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}
+.meta{font-size:13px;margin-bottom:6px}
+.warn-list{font-size:12.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:7px;padding:8px 10px;margin:8px 0;white-space:pre-line}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{padding:7px 12px;border-radius:7px;border:1px solid transparent;background:#f1f5f9;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:#334155}
+.tab.active{background:var(--navy);color:#fff}
+.pane{display:none}.pane.active{display:block}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+.toolbar select{width:auto}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1f5f9;font-size:11px;text-transform:uppercase;color:#475569}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.k-disqualifier{background:#fef2f2;color:var(--red)}
+.k-attendance{background:#fffbeb;color:var(--amber)}
+.k-required{background:#eff6ff;color:var(--navy)}
+.k-reference{background:#f1f5f9;color:#475569}
+.s-met{background:#ecfdf5;color:var(--green)}
+.s-below{background:#fef2f2;color:var(--red)}
+.s-missing{background:#fffbeb;color:var(--amber)}
+.s-confirm{background:#eff6ff;color:var(--navy)}
+.s-none{background:#f1f5f9;color:#475569}
+.origin-ai{font-size:10px;margin-left:4px;color:#7c3aed;font-weight:700}
+.draft-sec{margin-bottom:16px}
+.draft-sec h3{font-size:14px;margin:0 0 6px}
+.draft-sec textarea{min-height:140px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto;z-index:50}
+.dialog{background:#fff;border-radius:12px;padding:20px;max-width:640px;width:100%}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:3px}
+.field .hint{font-size:11.5px;color:var(--muted)}
+.err{color:var(--red);font-size:12px;margin-top:3px}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.small{font-size:12px;color:var(--muted)}
+@media print{header.top,.left,.tabs,.toolbar,.stats,.warn-list{display:none!important}main{display:block}.pane{display:block!important}}
+</style>
+</head>
+<body>
+
+<div class="disclaimer" role="note">BidForge AI is a rules-based requirement finder and checklist. It does not guarantee compliance, does not verify certificates, bonds or licences, and is not legal or bid advice. Always check the source solicitation.</div>
+<header class="top">
+  <div class="brand">BidForge AI <span class="small">· rules-based requirement checklist</span></div>
+  <div class="top-actions">
+    <button id="btnHelp" class="btn" type="button">Getting started &amp; limits</button>
+    <button id="btnProfile" class="btn" type="button">Company profile</button>
+    <button id="btnAi" class="btn" type="button">AI assist settings</button>
+  </div>
+</header>
+
+<main>
+  <section class="card left" aria-label="Load solicitation">
+    <h1>1. Load a solicitation</h1>
+    <p class="muted">Upload a text-based PDF, .txt, .md or .csv file, or paste the text. Analysis runs in your browser. Nothing is sent to any service unless you turn on AI assist.</p>
+    <div id="dropzone" class="dropzone" tabindex="0" role="button">Choose a file or drop it here<br><span class="small">.pdf · .txt · .md · .csv (max 15 MB)</span></div>
+    <input type="file" id="fileInput" accept=".pdf,.txt,.md,.csv" hidden />
+    <label class="small" for="rfpText">Or paste the text</label>
+    <textarea id="rfpText" placeholder="Paste solicitation text here…"></textarea>
+    <div class="row"><span id="sourceInfo">No document loaded</span><span id="charInfo">0 characters</span></div>
+    <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="useAi" style="width:auto" /> Also use AI assist (needs an API key, see AI assist settings)</label>
+    <button id="btnAnalyze" class="btn primary wide" type="button">Build checklist</button>
+    <div id="progress" class="notice info hidden"></div>
+    <div id="notice" class="notice hidden"></div>
+  </section>
+
+  <section class="right" aria-label="Results">
+    <div class="stats">
+      <div class="stat"><div class="label">Requirement sentences</div><div class="value" id="vReq">—</div></div>
+      <div class="stat"><div class="label">Disqualifiers &amp; walks</div><div class="value" id="vDq">—</div></div>
+      <div class="stat"><div class="label">Dates found</div><div class="value" id="vDates">—</div></div>
+      <div class="stat"><div class="label">Contract value (as written)</div><div class="value" id="vValue">—</div></div>
+    </div>
+
+    <div class="card">
+      <div class="meta" id="metaBox"><span class="muted">Load a solicitation to see its requirements. Counts describe what was found in the text; they are not a bid score.</span></div>
+      <div id="warnBox" class="warn-list hidden"></div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="tabChecklist" type="button">Checklist</button>
+        <button class="tab" data-tab="tabProfile" type="button">Profile check</button>
+        <button class="tab" data-tab="tabDraft" type="button">Draft response</button>
+      </div>
+
+      <div id="tabChecklist" class="pane active">
+        <div class="toolbar">
+          <select id="filterSelect" aria-label="Filter">
+            <option value="all">All sentences</option>
+            <option value="disqualifier">Stated disqualifiers</option>
+            <option value="attendance">Attendance / walks</option>
+            <option value="required">Required</option>
+            <option value="reference">Reference only</option>
+          </select>
+          <button id="btnCsv" class="btn" type="button" disabled>Download checklist (CSV)</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Ref · location</th><th>Type</th><th>Text from the solicitation</th></tr></thead>
+          <tbody id="checkBody"><tr><td colspan="3" class="muted">No checklist yet.</td></tr></tbody>
+        </table></div>
+        <p class="small">Each row is a sentence from the document that contains requirement wording (shall, must, required, etc.), a clause number, or a disqualifier phrase. Sentences that rules miss can be added with AI assist. Read the source document before relying on this list.</p>
+      </div>
+
+      <div id="tabProfile" class="pane">
+        <p class="small">These checks compare numbers and keywords with your saved company profile. They are text checks only: they do not verify certificates, bond letters or licences. Anything not checkable is labelled as such.</p>
+        <div id="profileSummary" class="small" style="margin-bottom:8px"></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Ref · location</th><th>Requirement</th><th>Profile status</th><th>Note</th></tr></thead>
+          <tbody id="profileBody"><tr><td colspan="4" class="muted">No checks yet.</td></tr></tbody>
+        </table></div>
+      </div>
+
+      <div id="tabDraft" class="pane">
+        <p class="small"><strong>This draft makes no compliance statements.</strong> Bracketed placeholders must be filled in by you. Every response must be written and checked by your team against the source document. Edits are saved in this browser for this document.</p>
+        <div class="toolbar">
+          <button id="btnResetDraft" class="btn" type="button">Reset edits to generated text</button>
+          <span>
+            <button id="btnDoc" class="btn" type="button" disabled>Download draft (HTML file)</button>
+            <button id="btnPrint" class="btn" type="button">Print / save as PDF</button>
+          </span>
+        </div>
+        <div id="draftBody"><p class="muted">Build a checklist first.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Getting started and limits dialog -->
+<div id="helpOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="dialog help">
+    <h2 id="helpTitle" style="font-size:17px;margin:0 0 6px">Getting started, limits and disclaimer</h2>
+    <h3>1. Set up your company (once)</h3>
+    <p class="small">Click <strong>Company profile</strong>. Enter only what is true for your company. Values stay in this browser. The checks use these numbers; they do not verify documents.</p>
+    <h3>2. Load the solicitation</h3>
+    <p class="small">Upload a text-based PDF, a .txt, .md or .csv file, or paste the text, then click <strong>Build checklist</strong>. Files are read in your browser and are not uploaded anywhere unless you turn on AI assist.</p>
+    <h3>3. Review the results</h3>
+    <ul class="small">
+      <li><strong>Checklist:</strong> every sentence with requirement wording (shall, must, required, etc.), a clause number, or a disqualifier phrase, with its clause number and PDF page.</li>
+      <li><strong>Profile check:</strong> compares stated amounts, EMR, project counts and similar items with your profile. Labels are text checks only.</li>
+      <li><strong>Draft response:</strong> a starting structure with bracketed placeholders. Write and check every response yourself.</li>
+    </ul>
+    <h3>4. Export</h3>
+    <p class="small"><strong>Download checklist (CSV)</strong> produces a comma-separated file. <strong>Download draft (HTML file)</strong> produces a web page (HTML) that LibreOffice Writer can open. It is not a Word (.docx) or Excel (.xlsx) file, and Microsoft Word has not been tested with it. Print uses your browser's print dialog.</p>
+    <h3>Limitations</h3>
+    <ul class="small">
+      <li><strong>Rules-based:</strong> the finder matches wording patterns. It can miss requirements written in unusual language and can include sentences that are not requirements.</li>
+      <li><strong>Tables:</strong> table cells are read as text and may be joined together. The page reference is the PDF page number, not a page number printed in the document.</li>
+      <li><strong>Multi-column pages:</strong> columns are read one after another. A warning is shown when this happens; check each requirement against the source page.</li>
+      <li><strong>Scanned PDFs:</strong> documents with no selectable text are rejected. Partly scanned documents are not read for their scanned pages. Run OCR first and upload the text version, or paste the text.</li>
+      <li><strong>Clause references:</strong> numbers are taken from the text as written. Check them against the source.</li>
+      <li><strong>Not checked:</strong> bond letters, insurance certificates, licence validity, EMR letters, signatures and deadlines are not verified.</li>
+    </ul>
+    <h3>AI assist (optional)</h3>
+    <p class="small">Needs a valid Anthropic API key entered in AI assist settings. The key is kept in memory for the current page only. Browser-side keys can be read by anyone with access to this page while it is open, so use a key with limited spend and do not use this option on shared computers. Quotes returned by the AI are kept only if they appear word for word in your document.</p>
+    <h3>Disclaimer</h3>
+    <p class="small">BidForge AI is a document-reading aid. It does not guarantee compliance, a bid outcome, savings or a win. Its results are not legal, procurement or bid advice. You are responsible for reading the solicitation and for every response you submit.</p>
+    <div class="actions"><button id="btnHelpClose" class="btn primary" type="button">Close</button></div>
+  </div>
+</div>
+
+<!-- Company profile dialog -->
+<div id="profileOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+  <div class="dialog">
+    <h2 id="profileTitle" style="font-size:17px;margin:0 0 4px">Company profile</h2>
+    <p class="small" id="profileIntro">Every field starts empty. Fill in only what is true for your company. Values are saved in this browser only.</p>
+    <form id="profileForm" novalidate></form>
+    <div id="profileErrors" class="err"></div>
+    <div class="actions">
+      <button id="btnEraseProfile" class="btn" type="button">Erase saved profile</button>
+      <button id="btnProfileCancel" class="btn" type="button">Close</button>
+      <button id="btnProfileSave" class="btn primary" type="button">Save profile</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI assist dialog -->
+<div id="aiOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+  <div class="dialog">
+    <h2 id="aiTitle" style="font-size:17px;margin:0 0 4px">AI assist settings</h2>
+    <p class="small"><strong>AI assist is optional.</strong> It needs your own valid Anthropic API key, and Anthropic bills usage to that key. Without a key the rules-based checklist works fully.</p>
+    <p class="small"><strong>Security limits.</strong> This page calls the Anthropic API directly from your browser, so the API key is visible to this page's code and to anyone with access to this computer while the page is open. The key is kept only in memory: it is never written to localStorage, cookies or any file, and it is cleared when you reload or close this page. For shared or sensitive use, run requests through your own server that holds the key. Text from your document is sent to Anthropic when AI assist runs.</p>
+    <div class="field"><label for="aiKey">Anthropic API key (this session only)</label>
+      <input id="aiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key for this session" /></div>
+    <div class="field"><label for="aiModel">Model</label>
+      <select id="aiModel"></select></div>
+    <div id="aiStatus" class="small"></div>
+    <div class="actions">
+      <button id="btnAiClear" class="btn" type="button">Forget key now</button>
+      <button id="btnAiClose" class="btn" type="button">Close</button>
+      <button id="btnAiSave" class="btn primary" type="button">Use this key for this session</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- constants ----------
+  var KEY_PROFILE = 'bf.profile.v2';
+  var KEY_PREFS = 'bf.prefs.v2';
+  var KEY_EDITS = 'bf.draftedits.v2.';
+  var API_URL = 'https://api.anthropic.com/v1/messages';
+  var MAX_FILE_BYTES = 15 * 1024 * 1024;
+  var AI_CHAR_LIMIT = 60000;
+  var MODELS = ['claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5'];
+  var KIND_LABEL = { disqualifier: 'Stated disqualifier', attendance: 'Attendance / walk', required: 'Required', reference: 'Reference only' };
+  var KIND_ORDER = ['disqualifier', 'attendance', 'required', 'reference'];
+  var VALID_AI_KINDS = KIND_ORDER;
+
+  var PROFILE_SPEC = [
+    { key: 'legalName', label: 'Legal company name', required: true },
+    { key: 'address', label: 'Business address' },
+    { key: 'contactName', label: 'Authorized signer (name and title)' },
+    { key: 'contactEmail', label: 'Contact email' },
+    { key: 'phone', label: 'Phone' },
+    { key: 'licenseNo', label: 'Contractor license number(s)' },
+    { key: 'bonding', label: 'Bonding (surety name, program)', textarea: true },
+    { key: 'bondingAmount', label: 'Single-project bonding capacity (dollars, numbers only)', type: 'number', hint: 'Example: 12000000' },
+    { key: 'insurance', label: 'Insurance (carrier, policy type)', textarea: true },
+    { key: 'insuranceAmount', label: 'General liability limit (dollars, numbers only)', type: 'number', hint: 'Example: 5000000' },
+    { key: 'emr', label: 'Experience modification rate (EMR)', type: 'number', step: '0.01', hint: 'Example: 0.82. Lower is better.' },
+    { key: 'wageReady', label: 'Prevailing wage / certified payroll experience', type: 'select', options: ['', 'yes', 'no'] },
+    { key: 'certifications', label: 'Certifications', textarea: true },
+    { key: 'projects', label: 'Past projects, one per line: name — $contract value — year', textarea: true, hint: 'Example: Central High HVAC — $1,250,000 — 2024' },
+    { key: 'leadership', label: 'Key personnel: name, role, credentials', textarea: true }
+  ];
+  var PROFILE_KEYS = PROFILE_SPEC.map(function (s) { return s.key; });
+
+  var MODAL_RE = /\b(shall|must|required|requires?|mandatory|mandated|reject\w*|will not be (?:considered|accepted|evaluated)|disqualif\w*|non-?responsive|submit|provide|attach|include|furnish|maintain|comply|no later than)\b/i;
+  var MUST_RE = /\b(shall|must|required|mandatory)\b/i;
+  var DQ_RE = /\b(disqualif\w*|rejected|non-?responsive|will not be (?:considered|accepted|evaluated)|automatic(?:ally)? reject\w*)\b/i;
+  var ATTEND_RE = /\b(site (?:walk|visit|tour)|walk-?through|pre-?bid|pre-?submittal|briefing|inspection|conference|attend\w*)\b/i;
+  var CLAUSE_RE = /^(\d+(?:\.\d+)*[.)]?|\([a-z0-9]{1,3}\)|[a-z]\))\s+\S/i;
+  var HEADING_RE = /^((section|article|division|part)\s+[\w.\-]+|\d+(?:\.\d+)*\s+[A-Z][A-Za-z&,'\- ]{3,80})$/;
+  var TAG_RULES = [
+    ['bonding', /\b(bond|bonding|surety|performance (?:and|&) payment)\b/i],
+    ['insurance', /\b(insurance|liability|certificate of insurance)\b/i],
+    ['emr', /\b(EMR|experience modification|modification rate)\b/i],
+    ['license', /\b(licen[cs]\w*|registration)\b/i],
+    ['wage', /\b(prevailing wage|davis-bacon|certified payroll)\b/i],
+    ['experience', /\b(past (?:projects?|performance|experience)|similar (?:projects?|work)|(?:completed|completion of)\b[^.]{0,60}\bprojects?\b|projects?\b[^.]{0,60}\bcompleted\b)/i],
+    ['personnel', /\b(key personnel|project manager|superintendent|CISSP|OSCP|GCIH|credentials?)\b/i]
+  ];
+  var MONEY_SRC = '\\$\\s?(\\d{1,3}(?:,\\d{3})+|\\d+)(\\.\\d+)?(\\s?(?:million|thousand|M|K)\\b)?';
+  var MONTH_SRC = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
+  var DATE_SRC = '\\b' + MONTH_SRC + '\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4}(?:\\s*(?:@|at)?\\s*\\d{1,2}:\\d{2}\\s*(?:[AaPp]\\.?[Mm]\\.?)?)?(?:\\s*(?:EST|EDT|CST|CDT|PST|PDT|MST|MDT|ET|CT|PT)\\b)?|\\b\\d{1,2}/\\d{1,2}/\\d{4}\\b';
+  var NUMWORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+
+  // ---------- small helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function coded(code, msg) { var e = new Error(msg); e.code = code; return e; }
+  function norm(s) {
+    return String(s == null ? '' : s).replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+  function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+  function djb2(str) {
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) { h = ((h << 5) + h + str.charCodeAt(i)) | 0; }
+    return (h >>> 0).toString(16);
+  }
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+  }
+  function h(tag, props, kids) {
+    var e = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      if (k === 'class') e.className = props[k];
+      else if (k === 'text') e.textContent = props[k];
+      else e.setAttribute(k, props[k]);
+    });
+    (kids || []).forEach(function (c) {
+      if (c === null || c === undefined) return;
+      e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return e;
+  }
+
+  // ---------- text extraction (pure) ----------
+  function linesFromText(raw) {
+    var parts = String(raw == null ? '' : raw).replace(/\r\n?/g, '\n').split('\n');
+    var out = [];
+    parts.forEach(function (p, i) {
+      var t = p.replace(/\s+/g, ' ').trim();
+      if (t) out.push({ text: t, page: null, loc: 'line ' + (i + 1) });
+    });
+    return out;
+  }
+
+  function groupPdfItems(items) {
+    var sorted = items.slice().sort(function (a, b) { return (b.y - a.y) || (a.x - b.x); });
+    var rows = [], cur = null;
+    sorted.forEach(function (it) {
+      if (!cur || Math.abs(cur.y - it.y) > 3) { cur = { y: it.y, items: [] }; rows.push(cur); }
+      cur.items.push(it);
+    });
+    return rows.map(function (r) {
+      r.items.sort(function (a, b) { return a.x - b.x; });
+      var out = '', prevEnd = null;
+      r.items.forEach(function (it) {
+        if (prevEnd !== null) {
+          var gap = it.x - prevEnd;
+          out += gap > 30 ? '  |  ' : (gap > 1 ? ' ' : '');
+        }
+        out += String(it.str);
+        prevEnd = it.x + (it.w || 0);
+      });
+      return out.replace(/\s+/g, ' ').trim();
+    }).filter(Boolean);
+  }
+
+  function joinRow(rowItems) {
+    var out = '', prevEnd = null;
+    rowItems.forEach(function (it) {
+      if (prevEnd !== null) {
+        var gap = it.x - prevEnd;
+        out += gap > 30 ? '  |  ' : (gap > 1 ? ' ' : '');
+      }
+      out += String(it.str);
+      prevEnd = it.x + (it.w || 0);
+    });
+    return out.replace(/\s+/g, ' ').trim();
+  }
+
+  // Reads one PDF page in reading order. If a clear vertical gutter separates two text
+  // columns, each column is read top to bottom (full-width lines still break the columns).
+  function pdfPageLines(items, pageWidth) {
+    var W = pageWidth > 0 ? pageWidth : 612;
+    var wideMin = 0.45 * W;
+    var narrow = items.filter(function (it) { return it.w < wideMin; });
+    var covered = [];
+    narrow.forEach(function (it) {
+      for (var x = Math.max(0, Math.floor(it.x)); x <= Math.min(Math.ceil(W), Math.ceil(it.x + it.w)); x++) covered[x] = true;
+    });
+    var gutter = null, best = 0, runStart = -1;
+    for (var g = Math.floor(0.3 * W); g <= Math.ceil(0.7 * W) + 1; g++) {
+      var free = g <= 0.7 * W && !covered[g];
+      if (free && runStart < 0) runStart = g;
+      if (!free && runStart >= 0) {
+        var width = g - runStart;
+        if (width >= 6 && width > best) { best = width; gutter = runStart + width / 2; }
+        runStart = -1;
+      }
+    }
+    var rows = [], cur = null;
+    items.slice().sort(function (a, b) { return (b.y - a.y) || (a.x - b.x); }).forEach(function (it) {
+      if (!cur || Math.abs(cur.y - it.y) > 3) { cur = { y: it.y, items: [] }; rows.push(cur); }
+      cur.items.push(it);
+    });
+    rows.forEach(function (r) { r.items.sort(function (a, b) { return a.x - b.x; }); });
+    if (gutter !== null) {
+      var left = narrow.filter(function (it) { return it.x + it.w / 2 < gutter; }).length;
+      var right = narrow.filter(function (it) { return it.x + it.w / 2 >= gutter; }).length;
+      if (left < 3 || right < 3) gutter = null;
+    }
+    if (gutter === null) {
+      return { lines: rows.map(function (r) { return joinRow(r.items); }).filter(Boolean), columns: false };
+    }
+    var out = [], leftBlock = [], rightBlock = [];
+    function flush() {
+      leftBlock.forEach(function (t) { out.push(t); });
+      rightBlock.forEach(function (t) { out.push(t); });
+      leftBlock = []; rightBlock = [];
+    }
+    rows.forEach(function (r) {
+      if (r.items.some(function (it) { return it.w >= wideMin; })) { flush(); out.push(joinRow(r.items)); return; }
+      var L = r.items.filter(function (it) { return it.x < gutter; });
+      var R = r.items.filter(function (it) { return it.x >= gutter; });
+      if (L.length) leftBlock.push(joinRow(L));
+      if (R.length) rightBlock.push(joinRow(R));
+    });
+    flush();
+    return { lines: out.filter(Boolean), columns: true };
+  }
+
+  function mergeWrapped(lines) {
+    var out = [];
+    lines.forEach(function (l) {
+      var prev = out[out.length - 1];
+      if (prev && prev.page === l.page && prev.text.length < 400 &&
+          !/[.:;!?)\]]$/.test(prev.text) && /^[a-z(]/.test(l.text) && !CLAUSE_RE.test(l.text)) {
+        prev.text = prev.text + ' ' + l.text;
+      } else {
+        out.push({ text: l.text, page: l.page, loc: l.loc });
+      }
+    });
+    return out;
+  }
+
+  function isHeading(t) {
+    if (HEADING_RE.test(t) && !MODAL_RE.test(t)) return true;
+    return t.length >= 6 && t.length <= 60 && t === t.toUpperCase() && /[A-Z]{4}/.test(t) &&
+      t.indexOf(':') < 0 && !/[.]$/.test(t) && !MODAL_RE.test(t);
+  }
+
+  function clauseRef(t) {
+    var m = CLAUSE_RE.exec(t);
+    return m ? m[1].replace(/[.)]$/, '') : null;
+  }
+
+  function classify(t) {
+    if (DQ_RE.test(t)) return 'disqualifier';
+    if (ATTEND_RE.test(t) && (MUST_RE.test(t) || /attend|sign-?in/i.test(t))) return 'attendance';
+    if (MODAL_RE.test(t)) return 'required';
+    return 'reference';
+  }
+
+  function tagsFor(t) {
+    return TAG_RULES.filter(function (r) { return r[1].test(t); }).map(function (r) { return r[0]; });
+  }
+
+  function findAmounts(text) {
+    var re = new RegExp(MONEY_SRC, 'gi');
+    var out = [], m;
+    while ((m = re.exec(String(text))) !== null) {
+      var base = parseFloat(m[1].replace(/,/g, '') + (m[2] || ''));
+      var suf = (m[3] || '').trim().toLowerCase();
+      var mult = (suf === 'million' || suf === 'm') ? 1e6 : (suf === 'thousand' || suf === 'k') ? 1e3 : 1;
+      out.push({ raw: m[0].trim(), value: base * mult });
+    }
+    return out;
+  }
+
+  function findDates(text) {
+    var re = new RegExp(DATE_SRC, 'g');
+    var out = [], m, seen = {};
+    while ((m = re.exec(String(text))) !== null) {
+      var k = m[0].trim();
+      if (!seen[k]) { seen[k] = true; out.push(k); }
+    }
+    return out;
+  }
+
+  function findContractValue(lines) {
+    var re = /\b(estimated\s+)?(contract\s+)?(value|amount|budget|cost)\b[^$\n]{0,40}(\$\s?[\d,]+(?:\.\d+)?(?:\s?(?:million|thousand|M|K)\b)?)/i;
+    for (var i = 0; i < lines.length; i++) {
+      var m = re.exec(lines[i].text);
+      if (m) {
+        var a = findAmounts(m[4]);
+        if (a.length) return { raw: m[4].trim(), value: a[0].value, loc: lines[i].loc };
+      }
+    }
+    return null;
+  }
+
+  function findTitle(lines) {
+    var re = /^(?:project|title|solicitation title)\s*[:\-]\s*(.{4,160})$/i;
+    for (var i = 0; i < lines.length; i++) {
+      var m = re.exec(lines[i].text);
+      if (m) return m[1].trim();
+    }
+    return null;
+  }
+
+  function findSolNo(lines) {
+    var re = /\b(?:solicitation|rfp|ifb|itb|rfq|bid)\s*(?:no\.?|number|#|id)?\s*[:#]?\s*([A-Z0-9][A-Z0-9\-\/]{2,})/i;
+    for (var i = 0; i < lines.length; i++) {
+      var m, rx = new RegExp(re.source, 'gi');
+      while ((m = rx.exec(lines[i].text)) !== null) {
+        if (/\d/.test(m[1])) return m[1];
+      }
+    }
+    return null;
+  }
+
+  function requiredCount(text) {
+    var m = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:\(\d+\)\s+)?(?:completed\s+|similar\s+|relevant\s+)?(?:\w+\s+){0,6}?(projects?|contracts?|references?)\b/i.exec(text);
+    if (!m) return null;
+    var w = m[1].toLowerCase();
+    return NUMWORDS[w] !== undefined ? NUMWORDS[w] : parseInt(w, 10);
+  }
+
+  // ---------- profile checks (pure) ----------
+  function chk(status, note) { return { status: status, note: note }; }
+
+  function parseMoney(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    var s = String(v == null ? '' : v).trim();
+    if (!s) return null;
+    if (/^[\d,.]+$/.test(s)) { var n = Number(s.replace(/,/g, '')); return isFinite(n) ? n : null; }
+    var a = findAmounts(s);
+    return a.length ? a[0].value : null;
+  }
+
+  function amountCheck(item, profileRaw, label) {
+    var have = parseMoney(profileRaw);
+    var need = item.amounts.length ? item.amounts[0].value : null;
+    if (have === null) return chk('Missing from profile', 'Enter your ' + label + ' in the company profile.');
+    if (need === null) return chk('Confirm manually', 'Profile shows ' + money(have) + '. The sentence has no dollar amount to compare.');
+    var ok = have >= need;
+    return chk(ok ? 'Meets (text check)' : 'Below minimum',
+      'Profile ' + label + ' ' + money(have) + '; first dollar amount in the sentence is ' + money(need) +
+      '. Confirm the sentence refers to this requirement and check your surety or insurance letter.');
+  }
+
+  function emrCheck(item, emrRaw) {
+    var have = parseFloat(String(emrRaw == null ? '' : emrRaw).trim());
+    if (!isFinite(have)) return chk('Missing from profile', 'Enter your EMR in the company profile.');
+    var m = /\b(\d?\.\d{2,3})\b/.exec(item.text);
+    if (!m) return chk('Confirm manually', 'Profile EMR is ' + have + '. No EMR threshold found in the sentence.');
+    var need = parseFloat(m[1]);
+    var ok = have <= need;
+    return chk(ok ? 'Meets (text check)' : 'Below minimum',
+      'Profile EMR ' + have + ' against the stated maximum ' + need + ' (lower is better). Confirm with your official EMR letter.');
+  }
+
+  function experienceCheck(item, projectsText) {
+    var lines = String(projectsText == null ? '' : projectsText).split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!lines.length) return chk('Missing from profile', 'Add past projects (one per line, with contract value) to the company profile.');
+    var need = requiredCount(item.text);
+    var thr = item.amounts.length ? item.amounts[0].value : null;
+    if (need === null || thr === null) {
+      return chk('Confirm manually', 'Profile lists ' + lines.length + ' project line(s). The required count or dollar threshold could not be read from the sentence.');
+    }
+    var count = lines.filter(function (l) { var a = findAmounts(l); return a.length && a[0].value >= thr; }).length;
+    var ok = count >= need;
+    return chk(ok ? 'Meets (text check)' : 'Below minimum',
+      'Profile has ' + count + ' project line(s) at or above ' + money(thr) + '; the sentence asks for ' + need + '. Confirm with project references.');
+  }
+
+  function checkItem(item, p) {
+    var P = p || {};
+    var t = item.tags;
+    if (!t.length) return chk('Not checked', 'No automatic check for this type of requirement. Review manually.');
+    if (t.indexOf('bonding') >= 0) return amountCheck(item, P.bondingAmount, 'bonding capacity');
+    if (t.indexOf('insurance') >= 0) return amountCheck(item, P.insuranceAmount, 'insurance limit');
+    if (t.indexOf('emr') >= 0) return emrCheck(item, P.emr);
+    if (t.indexOf('wage') >= 0) {
+      if (P.wageReady === 'yes') return chk('Confirm manually', 'Profile says you have prevailing-wage / certified payroll experience. Keep payroll records to back this up.');
+      if (P.wageReady === 'no') return chk('Below minimum', 'Profile says you do not have this experience.');
+      return chk('Missing from profile', 'Answer the prevailing wage question in the company profile.');
+    }
+    if (t.indexOf('license') >= 0) {
+      return String(P.licenseNo || '').trim()
+        ? chk('Confirm manually', 'License number entered. Verify it is active on the issuing agency\'s site.')
+        : chk('Missing from profile', 'Enter your license number in the company profile.');
+    }
+    if (t.indexOf('experience') >= 0) return experienceCheck(item, P.projects);
+    if (t.indexOf('personnel') >= 0) {
+      return String(P.leadership || '').trim()
+        ? chk('Confirm manually', 'Names entered. Check each credential against the requirement and attach certificates.')
+        : chk('Missing from profile', 'Enter key personnel and credentials in the company profile.');
+    }
+    return chk('Not checked', 'No automatic check for this type of requirement. Review manually.');
+  }
+
+  // ---------- analysis (pure) ----------
+  function makeItem(text, loc, ref, heading, kind, id, origin, profile) {
+    var item = {
+      id: id,
+      loc: loc,
+      ref: ref,
+      heading: heading,
+      text: text.length > 700 ? text.slice(0, 700) + '…' : text,
+      kind: kind,
+      origin: origin,
+      tags: tagsFor(text),
+      amounts: findAmounts(text),
+      dates: findDates(text)
+    };
+    item.check = checkItem(item, profile);
+    return item;
+  }
+
+  function recount(a) {
+    var c = { items: a.items.length, req: 0, dq: 0, attend: 0, required: 0, reference: 0, dates: a.dates.length };
+    a.items.forEach(function (it) {
+      if (it.kind === 'disqualifier') { c.dq++; c.req++; }
+      else if (it.kind === 'attendance') { c.attend++; c.req++; }
+      else if (it.kind === 'required') { c.required++; c.req++; }
+      else c.reference++;
+    });
+    a.counts = c;
+    return a;
+  }
+
+  function analyzeDocument(doc, profile) {
+    var lines = mergeWrapped(doc.lines || []);
+    var full = lines.map(function (l) { return l.text; }).join('\n');
+    var items = [], seen = {}, heading = '';
+    lines.forEach(function (l) {
+      var t = l.text;
+      if (isHeading(t)) { heading = t.slice(0, 120); return; }
+      if (t.length < 25) return;
+      var ref = clauseRef(t);
+      if (!MODAL_RE.test(t) && !ref) return;
+      var key = norm(t);
+      if (seen[key]) return;
+      seen[key] = true;
+      items.push(makeItem(t, l.loc, ref, heading, classify(t), items.length + 1, 'rules', profile));
+    });
+
+    var dates = [], dseen = {};
+    lines.forEach(function (l) {
+      findDates(l.text).forEach(function (d) {
+        var k = d + '|' + l.loc;
+        if (!dseen[k]) { dseen[k] = true; dates.push({ raw: d, loc: l.loc, context: l.text.slice(0, 200) }); }
+      });
+    });
+
+    var titleRaw = findTitle(lines);
+    var contract = findContractValue(lines);
+    var warnings = [];
+    var pc = doc.pageCount || null;
+    if (doc.sourceType === 'pdf' && doc.emptyPages > 0 && doc.emptyPages < pc) {
+      warnings.push(doc.emptyPages + ' page(s) had no selectable text and were not analysed. If they contain requirements, run OCR and re-upload.');
+    }
+    if (!items.length) warnings.push('No requirement wording found (no shall, must, required, mandatory, numbered clauses or disqualifier phrases). Review the document manually.');
+    if (!dates.length) warnings.push('No dates found. Check the submission deadline and any site walk manually.');
+    if (!contract) warnings.push('Contract value is not stated in a recognisable form.');
+    if (doc.columnPages && doc.columnPages.length) warnings.push('Multi-column or table layout detected on page(s) ' + doc.columnPages.join(', ') + '. Text was read column by column, so check each requirement and its page reference against the source page.');
+    if (!titleRaw) warnings.push('Project title not found in a "Project: …" or "Title: …" line.');
+
+    var a = {
+      meta: {
+        title: titleRaw,
+        solNo: findSolNo(lines),
+        contract: contract,
+        pageCount: pc,
+        sourceType: doc.sourceType || 'text',
+        fileName: doc.fileName || null,
+        lineCount: lines.length,
+        charCount: full.length,
+        emptyPages: doc.emptyPages || 0,
+        warnings: warnings
+      },
+      lines: lines,
+      text: full,
+      items: items,
+      dates: dates,
+      hash: djb2(full)
+    };
+    return recount(a);
+  }
+
+  function reCheck(a, profile) {
+    a.items.forEach(function (it) { it.check = checkItem(it, profile); });
+    return a;
+  }
+
+  // ---------- AI assist (pure except fetch injection) ----------
+  function aiError(msg) { return coded('AI', msg); }
+  function statusMessage(s) {
+    if (s === 401 || s === 403) return 'The API key was rejected (HTTP ' + s + '). Check the key in AI assist settings.';
+    if (s === 404) return 'The model name was not found (HTTP 404). Choose another model in AI assist settings.';
+    if (s === 400) return 'The request was rejected (HTTP 400). The model name or the document may be invalid.';
+    if (s === 429) return 'Rate limit reached (HTTP 429). Wait a minute and try again.';
+    if (s >= 500) return 'The Claude API had a server error (HTTP ' + s + '). Try again later.';
+    return 'Unexpected response from the Claude API (HTTP ' + s + ').';
+  }
+
+  function aiAssist(text, key, model, fetchImpl) {
+    var f = fetchImpl || (typeof fetch === 'function' ? fetch : null);
+    var sent = String(text).slice(0, AI_CHAR_LIMIT);
+    var system = 'You extract bid requirements from a public solicitation. Return ONLY a JSON array. ' +
+      'Each element is {"quote": "...", "kind": "disqualifier" | "attendance" | "required" | "reference"}. ' +
+      'The quote must be copied exactly, word for word, from the document (one sentence, max 300 characters). ' +
+      'Do not paraphrase, do not add requirements that are not in the document, and do not include commentary.';
+    if (!f) return Promise.reject(aiError('This browser cannot make network requests.'));
+    var req = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({ model: model, max_tokens: 4000, system: system, messages: [{ role: 'user', content: sent }] })
+    };
+    return Promise.resolve().then(function () { return f(API_URL, req); }).then(function (res) {
+      if (!res.ok) throw aiError(statusMessage(res.status));
+      return res.json().catch(function () { throw aiError('The API response was not valid JSON.'); });
+    }, function () {
+      throw aiError('Network error: this browser could not reach the Claude API.');
+    }).then(function (data) {
+      var txt = data && data.content && data.content[0] && typeof data.content[0].text === 'string' ? data.content[0].text : null;
+      if (txt === null) throw aiError('The API response had no text content.');
+      var start = txt.indexOf('['), end = txt.lastIndexOf(']');
+      if (start < 0 || end < start) throw aiError('The AI reply did not contain a JSON list.');
+      var arr;
+      try { arr = JSON.parse(txt.slice(start, end + 1)); } catch (e) { throw aiError('The AI reply was not valid JSON.'); }
+      if (!Array.isArray(arr)) throw aiError('The AI reply was not a JSON list.');
+      var srcNorm = norm(sent), accepted = [], discarded = 0;
+      arr.forEach(function (r) {
+        if (!r || typeof r.quote !== 'string') { discarded++; return; }
+        var q = norm(r.quote);
+        if (q.length < 20 || srcNorm.indexOf(q) < 0) { discarded++; return; }
+        accepted.push({ quote: r.quote.trim(), kind: VALID_AI_KINDS.indexOf(r.kind) >= 0 ? r.kind : 'reference' });
+      });
+      return { accepted: accepted, discarded: discarded, truncated: String(text).length > AI_CHAR_LIMIT };
+    });
+  }
+
+  function mergeAi(a, result, profile) {
+    var existing = {};
+    a.items.forEach(function (it) { existing[norm(it.text)] = true; });
+    var added = 0;
+    result.accepted.forEach(function (r) {
+      var q = norm(r.quote);
+      if (existing[q]) return;
+      existing[q] = true;
+      var loc = null;
+      for (var i = 0; i < a.lines.length; i++) {
+        var ln = norm(a.lines[i].text);
+        if (ln.indexOf(q) >= 0 || (ln.length > 40 && q.indexOf(ln) >= 0)) { loc = a.lines[i].loc; break; }
+      }
+      var item = makeItem(r.quote, loc || 'AI (location not matched)', null, '', r.kind, a.items.length + 1, 'ai', profile);
+      a.items.push(item);
+      added++;
+    });
+    recount(a);
+    return { added: added, discarded: result.discarded, truncated: result.truncated };
+  }
+
+  // ---------- drafts (pure) ----------
+  function buildDraftSections(a, profile) {
+    var P = profile || {};
+    var name = (P.legalName || '').trim() || '[ENTER LEGAL NAME]';
+    var m = a.meta;
+    var cover = [
+      'To: [PROCUREMENT CONTACT FROM THE SOLICITATION]',
+      'Re: ' + (m.title || '[SOLICITATION TITLE]') + (m.solNo ? ' (' + m.solNo + ')' : ''),
+      '',
+      name + ' submits this response to the solicitation referenced above.',
+      'Authorized signer: ' + (P.contactName || '[ENTER NAME AND TITLE]'),
+      'Date: [ENTER DATE]'
+    ].join('\n');
+    var qual = [
+      'Legal name: ' + (P.legalName || '[ENTER]'),
+      'Address: ' + (P.address || '[ENTER]'),
+      'Contact: ' + (P.contactName || '[ENTER]') + ' · ' + (P.contactEmail || '[ENTER EMAIL]') + ' · ' + (P.phone || '[ENTER PHONE]'),
+      'License number(s): ' + (P.licenseNo || '[ENTER]'),
+      'Bonding: ' + (P.bonding || '[ENTER BONDING DETAILS]'),
+      'Insurance: ' + (P.insurance || '[ENTER INSURANCE DETAILS]'),
+      'EMR: ' + (P.emr || '[ENTER EMR]'),
+      'Certifications: ' + (P.certifications || '[ENTER CERTIFICATIONS]'),
+      'Past projects:\n' + (P.projects || '[ENTER PAST PROJECTS]'),
+      'Key personnel:\n' + (P.leadership || '[ENTER KEY PERSONNEL]')
+    ].join('\n');
+    var reqItems = a.items.filter(function (it) { return it.kind !== 'reference'; });
+    var responses = reqItems.length ? reqItems.map(function (it, i) {
+      return (i + 1) + '. ' + (it.ref ? '[' + it.ref + '] ' : '') + it.loc + '\nRequirement: ' + it.text +
+        '\nResponse: [DESCRIBE YOUR RESPONSE AND THE EVIDENCE YOU WILL ATTACH]';
+    }).join('\n\n') : 'No required or disqualifier sentences were found. Enter your responses manually after reading the document.';
+    var labels = {
+      bonding: 'Bond letter from your surety', insurance: 'Certificate of insurance',
+      emr: 'Official EMR letter', license: 'Copy of contractor license',
+      attendance: 'Site walk / briefing attendance record', wage: 'Certified payroll sample',
+      experience: 'Project references', personnel: 'Credentials for named personnel'
+    };
+    var att = {};
+    reqItems.forEach(function (it) {
+      if (it.kind === 'attendance') att.attendance = true;
+      it.tags.forEach(function (t) { att[t] = true; });
+    });
+    var attLines = Object.keys(att).map(function (k) { return '[ ] ' + labels[k]; });
+    return [
+      { id: 'cover', heading: 'Cover letter', body: cover },
+      { id: 'qual', heading: 'Company qualifications', body: qual },
+      { id: 'responses', heading: 'Responses to requirements (write each one)', body: responses },
+      { id: 'attachments', heading: 'Attachments checklist', body: attLines.length ? attLines.join('\n') : '[ ] No attachments identified automatically. Review the solicitation.' }
+    ];
+  }
+
+  function buildDocHtml(title, sections) {
+    var body = sections.map(function (s) {
+      return '<h2>' + escapeHtml(s.heading) + '</h2><pre style="white-space:pre-wrap;font-family:Calibri,Arial,sans-serif;font-size:11pt">' + escapeHtml(s.body) + '</pre>';
+    }).join('');
+    return '<html><head><meta charset="utf-8"><title>' + escapeHtml(title) + '</title></head><body style="font-family:Calibri,Arial,sans-serif">' +
+      '<h1 style="font-size:16pt">' + escapeHtml(title) + '</h1>' +
+      '<p><em>Draft. Contains placeholders in brackets. Not a compliance statement.</em></p>' + body + '</body></html>';
+  }
+
+  function csvCell(v) {
+    var s = v == null ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function buildCsv(a) {
+    var rows = [['Reference', 'Location', 'Type', 'Requirement text', 'Profile check', 'Profile note', 'Dates in this sentence']];
+    a.items.forEach(function (it) {
+      rows.push([it.ref || '', it.loc, KIND_LABEL[it.kind], it.text, it.check.status, it.check.note, it.dates.join('; ')]);
+    });
+    return '﻿' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+
+  // ---------- storage ----------
+  function storageOk() { try { return !!window.localStorage; } catch (e) { return false; } }
+
+  function loadProfile() {
+    var blank = {};
+    PROFILE_KEYS.forEach(function (k) { blank[k] = ''; });
+    if (!storageOk()) return { profile: blank, error: 'Browser storage is unavailable. The profile cannot be saved.' };
+    try {
+      var raw = window.localStorage.getItem(KEY_PROFILE);
+      if (!raw) return { profile: blank, error: null };
+      var obj = JSON.parse(raw);
+      if (!obj || obj.v !== 2 || typeof obj.data !== 'object') throw new Error('format');
+      PROFILE_KEYS.forEach(function (k) { blank[k] = typeof obj.data[k] === 'string' ? obj.data[k] : ''; });
+      return { profile: blank, error: null };
+    } catch (e) {
+      return { profile: blank, error: 'The saved company profile could not be read and was ignored. Enter it again.' };
+    }
+  }
+
+  function validateProfile(p) {
+    var errs = {};
+    if (!String(p.legalName || '').trim()) errs.legalName = 'Legal name is required.';
+    ['bondingAmount', 'insuranceAmount'].forEach(function (k) {
+      var v = String(p[k] || '').trim();
+      if (v && !(isFinite(Number(v)) && Number(v) >= 0)) errs[k] = 'Enter a number of dollars, for example 12000000.';
+    });
+    var e = String(p.emr || '').trim();
+    if (e && !(isFinite(Number(e)) && Number(e) >= 0 && Number(e) <= 5)) errs.emr = 'Enter an EMR between 0 and 5, for example 0.82.';
+    return errs;
+  }
+
+  function saveProfile(p) {
+    var clean = {};
+    PROFILE_KEYS.forEach(function (k) { clean[k] = String(p[k] == null ? '' : p[k]).trim(); });
+    var errs = validateProfile(clean);
+    if (Object.keys(errs).length) return { ok: false, errors: errs };
+    if (!storageOk()) return { ok: false, errors: { _: 'Browser storage is unavailable, so the profile cannot be saved. Changes will be lost when this page closes.' } };
+    try {
+      window.localStorage.setItem(KEY_PROFILE, JSON.stringify({ v: 2, savedAt: new Date().toISOString(), data: clean }));
+      return { ok: true, errors: {} };
+    } catch (e) {
+      return { ok: false, errors: { _: 'The profile could not be saved (' + (e && e.message ? e.message : 'storage error') + ').' } };
+    }
+  }
+
+  function eraseProfile() {
+    if (storageOk()) { try { window.localStorage.removeItem(KEY_PROFILE); } catch (e) { return false; } }
+    return true;
+  }
+
+  function loadPrefs() {
+    var d = { model: MODELS[0], useAi: false };
+    if (!storageOk()) return d;
+    try {
+      var o = JSON.parse(window.localStorage.getItem(KEY_PREFS) || 'null');
+      if (o && MODELS.indexOf(o.model) >= 0) d.model = o.model;
+      if (o && typeof o.useAi === 'boolean') d.useAi = o.useAi;
+    } catch (e) { /* ignore corrupt prefs */ }
+    return d;
+  }
+
+  function savePrefs(p) {
+    if (!storageOk()) return false;
+    try {
+      // The API key is deliberately NOT part of prefs and is never written anywhere.
+      window.localStorage.setItem(KEY_PREFS, JSON.stringify({ model: p.model, useAi: !!p.useAi }));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function loadEdits(hash) {
+    if (!storageOk()) return {};
+    try { return JSON.parse(window.localStorage.getItem(KEY_EDITS + hash) || '{}') || {}; } catch (e) { return {}; }
+  }
+
+  function saveEdits(hash, obj) {
+    if (!storageOk()) return false;
+    try {
+      if (Object.keys(obj).length) window.localStorage.setItem(KEY_EDITS + hash, JSON.stringify(obj));
+      else window.localStorage.removeItem(KEY_EDITS + hash);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // ---------- PDF (browser only) ----------
+  function extractPdf(file, onProgress) {
+    if (!window.pdfjsLib) return Promise.reject(coded('PDF_LIB', 'The PDF reader did not load. Check the internet connection, or copy the text and paste it instead.'));
+    return file.arrayBuffer().then(function (buf) {
+      return window.pdfjsLib.getDocument({ data: buf }).promise;
+    }).then(function (pdf) {
+      var lines = [], empty = 0, n = pdf.numPages, columnPages = [];
+      var p = 1;
+      function next() {
+        if (p > n) {
+          if (n > 0 && empty === n) return Promise.reject(coded('SCANNED', 'This PDF has no selectable text on any page, so it appears to be a scanned image. Run OCR on it, then upload the text version or paste the text.'));
+          return { lines: lines, pageCount: n, emptyPages: empty, sourceType: 'pdf', columnPages: columnPages };
+        }
+        if (onProgress) onProgress('Reading page ' + p + ' of ' + n + '…');
+        var pg = null;
+        return pdf.getPage(p).then(function (page) {
+          pg = page;
+          return page.getTextContent();
+        }).then(function (content) {
+          var items = (content.items || []).filter(function (i) { return i && typeof i.str === 'string' && i.str.trim(); })
+            .map(function (i) { return { str: i.str, x: i.transform[4], y: i.transform[5], w: i.width || 0 }; });
+          if (!items.length) empty++;
+          var pageNo = p;
+          var vp = pg && typeof pg.getViewport === 'function' ? pg.getViewport({ scale: 1 }) : null;
+          var res = pdfPageLines(items, vp ? vp.width : 612);
+          if (res.columns) columnPages.push(pageNo);
+          res.lines.forEach(function (t) { lines.push({ text: t, page: pageNo, loc: 'p. ' + pageNo }); });
+          p++;
+          return next();
+        });
+      }
+      return next();
+    });
+  }
+
+  // ---------- UI state ----------
+  var profileLoad = loadProfile();
+  var profileState = profileLoad.profile;
+  var prefs = loadPrefs();
+  var memoryKey = '';          // API key: memory only, never persisted
+  var pendingDoc = null;       // loaded file, or null when using pasted text
+  var current = null;          // latest analysis
+  var currentEdits = {};
+  var busy = false;
+
+  function showNotice(msg, type) {
+    var n = $('notice');
+    n.textContent = msg;
+    n.className = 'notice ' + (type || 'info');
+  }
+  function clearNotice() { $('notice').className = 'notice hidden'; $('notice').textContent = ''; }
+  function showProgress(msg) { var p = $('progress'); p.textContent = msg; p.className = 'notice info'; }
+  function hideProgress() { $('progress').className = 'notice info hidden'; }
+
+  function setSourceInfo() {
+    var txt = $('rfpText').value;
+    if (pendingDoc) {
+      $('sourceInfo').textContent = 'File: ' + (pendingDoc.fileName || 'loaded') + (pendingDoc.pageCount ? ' · ' + pendingDoc.pageCount + ' page(s)' : '') + ' · ' + pendingDoc.lines.length + ' text lines';
+      $('charInfo').textContent = '';
+    } else {
+      $('sourceInfo').textContent = txt.trim() ? 'Pasted text' : 'No document loaded';
+      $('charInfo').textContent = txt.length.toLocaleString('en-US') + ' characters';
+    }
+  }
+
+  function docFromText(text) {
+    return { lines: linesFromText(text), pageCount: null, sourceType: 'text', fileName: null, emptyPages: 0 };
+  }
+
+  function handleFile(file) {
+    clearNotice();
+    var name = file.name || 'file';
+    var ext = (name.split('.').pop() || '').toLowerCase();
+    if (file.size > MAX_FILE_BYTES) { showNotice('This file is larger than 15 MB. Split it, or paste the text.', 'error'); return; }
+    if (ext === 'doc' || ext === 'docx') { showNotice('Word files are not supported. Save the document as a text-based PDF, or copy the text and paste it.', 'error'); return; }
+    if (ext === 'xls' || ext === 'xlsx') { showNotice('Spreadsheet files are not supported. Export to CSV, or paste the text.', 'error'); return; }
+    if (['pdf', 'txt', 'md', 'csv'].indexOf(ext) < 0) { showNotice('Unsupported file type ".' + ext + '". Use .pdf, .txt, .md or .csv.', 'error'); return; }
+    if (ext === 'pdf') {
+      showProgress('Reading PDF…');
+      extractPdf(file, showProgress).then(function (res) {
+        res.fileName = name;
+        if (!res.lines.length) throw coded('EMPTY', 'No text was found in this PDF.');
+        pendingDoc = res;
+        hideProgress();
+        setSourceInfo();
+        showNotice('Loaded ' + name + '. Click "Build checklist".', 'ok');
+      }).catch(function (e) {
+        hideProgress();
+        pendingDoc = null;
+        setSourceInfo();
+        var msg = e && e.code ? e.message : 'Could not read this PDF (' + (e && e.message) + '). Try pasting the text.';
+        showNotice(msg, 'error');
+      });
+      return;
+    }
+    var reader = file.text ? file.text() : Promise.reject(new Error('reading not supported'));
+    reader.then(function (t) {
+      if (/\u0000/.test(t)) throw new Error('the file looks binary, not text');
+      var doc = docFromText(t);
+      if (!doc.lines.length) throw new Error('the file is empty');
+      doc.fileName = name;
+      pendingDoc = doc;
+      setSourceInfo();
+      showNotice('Loaded ' + name + '. Click "Build checklist".', 'ok');
+    }).catch(function (e) {
+      pendingDoc = null;
+      setSourceInfo();
+      showNotice('Could not read this file: ' + (e && e.message ? e.message : 'unknown error') + '.', 'error');
+    });
+  }
+
+  function renderStats() {
+    if (!current) {
+      ['vReq', 'vDq', 'vDates', 'vValue'].forEach(function (id) { $(id).textContent = '—'; });
+      return;
+    }
+    var c = current.counts;
+    $('vReq').textContent = String(c.req);
+    $('vDq').textContent = c.dq + ' disqualifier / ' + c.attend + ' walk';
+    $('vDates').textContent = String(c.dates);
+    $('vValue').textContent = current.meta.contract ? money(current.meta.contract.value) : 'Not stated';
+  }
+
+  function renderMeta() {
+    var m = current ? current.meta : null;
+    var box = $('metaBox');
+    box.textContent = '';
+    if (!m) { box.appendChild(h('span', { class: 'muted', text: 'Load a solicitation to see its requirements. Counts describe what was found in the text; they are not a bid score.' })); $('warnBox').className = 'warn-list hidden'; return; }
+    box.appendChild(h('div', null, [h('strong', { text: m.title || 'Title not found' })]));
+    box.appendChild(h('div', { class: 'small', text: (m.solNo ? 'Solicitation no. ' + m.solNo + ' · ' : 'Solicitation no. not found · ') + (m.sourceType === 'pdf' ? m.pageCount + ' pages' : 'text') + ' · ' + m.lineCount + ' lines · ' + m.charCount.toLocaleString('en-US') + ' characters' }));
+    var w = $('warnBox');
+    if (m.warnings.length) { w.textContent = m.warnings.map(function (x) { return '• ' + x; }).join('\n'); w.className = 'warn-list'; }
+    else w.className = 'warn-list hidden';
+  }
+
+  function renderChecklist() {
+    var body = $('checkBody');
+    body.textContent = '';
+    if (!current) { body.appendChild(h('tr', null, [h('td', { colspan: '3', class: 'muted', text: 'No checklist yet.' })])); return; }
+    var f = $('filterSelect').value;
+    var rows = current.items.filter(function (it) { return f === 'all' || it.kind === f; });
+    if (!rows.length) { body.appendChild(h('tr', null, [h('td', { colspan: '3', class: 'muted', text: 'No sentences match this filter.' })])); return; }
+    rows.forEach(function (it) {
+      var dateText = it.dates.length ? ' · dates: ' + it.dates.join(', ') : '';
+      var srcSpan = h('span', { class: 'small', text: (it.ref ? 'Ref ' + it.ref + ' · ' : '') + it.loc + dateText });
+      var typeCell = h('span', { class: 'pill k-' + it.kind, text: KIND_LABEL[it.kind] });
+      if (it.origin === 'ai') typeCell.appendChild(h('span', { class: 'origin-ai', text: 'AI (quote verified)' }));
+      body.appendChild(h('tr', null, [
+        h('td', null, [srcSpan]),
+        h('td', null, [typeCell]),
+        h('td', null, [it.text])
+      ]));
+    });
+    $('btnCsv').disabled = false;
+  }
+
+  function statusClass(s) {
+    if (s === 'Meets (text check)') return 's-met';
+    if (s === 'Below minimum') return 's-below';
+    if (s === 'Missing from profile') return 's-missing';
+    if (s === 'Confirm manually') return 's-confirm';
+    return 's-none';
+  }
+
+  function renderProfileTab() {
+    var body = $('profileBody');
+    body.textContent = '';
+    if (!current) { $('profileSummary').textContent = ''; body.appendChild(h('tr', null, [h('td', { colspan: '4', class: 'muted', text: 'No checks yet.' })])); return; }
+    var counts = {};
+    var rows = current.items.filter(function (it) { return it.tags.length > 0; });
+    rows.forEach(function (it) { counts[it.check.status] = (counts[it.check.status] || 0) + 1; });
+    $('profileSummary').textContent = rows.length
+      ? 'Checked ' + rows.length + ' requirement(s) that mention a company qualification. ' + Object.keys(counts).map(function (k) { return k + ': ' + counts[k]; }).join(' · ')
+      : 'No sentences mention bonding, insurance, EMR, licences, prevailing wage, past projects or personnel.';
+    rows.forEach(function (it) {
+      body.appendChild(h('tr', null, [
+        h('td', null, [h('span', { class: 'small', text: (it.ref ? 'Ref ' + it.ref + ' · ' : '') + it.loc })]),
+        h('td', null, [it.text]),
+        h('td', null, [h('span', { class: 'pill ' + statusClass(it.check.status), text: it.check.status })]),
+        h('td', null, [it.check.note])
+      ]));
+    });
+    if (!rows.length) body.appendChild(h('tr', null, [h('td', { colspan: '4', class: 'muted', text: 'Nothing to check automatically.' })]));
+  }
+
+  function renderDraft() {
+    var box = $('draftBody');
+    box.textContent = '';
+    if (!current) { box.appendChild(h('p', { class: 'muted', text: 'Build a checklist first.' })); $('btnDoc').disabled = true; return; }
+    var sections = buildDraftSections(current, profileState);
+    sections.forEach(function (s) {
+      var edited = Object.prototype.hasOwnProperty.call(currentEdits, s.id);
+      var ta = h('textarea', { 'aria-label': s.heading, 'data-section': s.id });
+      ta.value = edited ? currentEdits[s.id] : s.body;
+      var heading = h('h3', { text: s.heading + (edited ? ' (edited)' : '') });
+      ta.addEventListener('input', function () {
+        var isEdited = ta.value !== s.body;
+        if (isEdited) currentEdits[s.id] = ta.value;
+        else delete currentEdits[s.id];
+        heading.textContent = s.heading + (isEdited ? ' (edited)' : '');
+        if (!saveEdits(current.hash, currentEdits)) showNotice('Edits could not be saved to browser storage. They will be lost when this page closes.', 'error');
+      });
+      box.appendChild(h('div', { class: 'draft-sec' }, [heading, ta]));
+    });
+    $('btnDoc').disabled = false;
+  }
+
+  function renderAll() {
+    renderMeta();
+    renderStats();
+    renderChecklist();
+    renderProfileTab();
+    renderDraft();
+  }
+
+  function setTab(id) {
+    document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === id); });
+    ['tabChecklist', 'tabProfile', 'tabDraft'].forEach(function (p) { $(p).classList.toggle('active', p === id); });
+  }
+
+  function download(name, mime, text) {
+    if (!window.URL || !URL.createObjectURL || !window.Blob) { showNotice('This browser cannot start downloads. Copy the text instead.', 'error'); return; }
+    var blob = new Blob([text], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  // ---------- actions ----------
+  function finishAnalysis(a) {
+    current = a;
+    currentEdits = loadEdits(a.hash);
+    renderAll();
+    setTab('tabChecklist');
+  }
+
+  function onAnalyze() {
+    if (busy) return;
+    clearNotice();
+    var doc = pendingDoc || docFromText($('rfpText').value);
+    if (!doc.lines.length) { showNotice('No text to analyse. Paste the solicitation text or load a text-based file.', 'error'); return; }
+    if (!profileState.legalName) { showNotice('Enter your company profile first (legal name is required). Draft text will show placeholders until you do.', 'info'); }
+    var a = analyzeDocument(doc, profileState);
+    if (!prefs.useAi) { finishAnalysis(a); showNotice('Checklist built from rules. ' + a.items.length + ' sentence(s) found.', 'ok'); return; }
+    if (!memoryKey) { showNotice('AI assist is turned on but no key is loaded for this session. Open AI assist settings, enter the key, or untick the box and try again.', 'error'); return; }
+    busy = true; $('btnAnalyze').disabled = true;
+    showProgress('Rules pass done. Asking the AI for additional quotes…');
+    aiAssist(a.text, memoryKey, prefs.model).then(function (res) {
+      var m = mergeAi(a, res, profileState);
+      finishAnalysis(a);
+      var msg = 'AI assist: ' + m.added + ' extra sentence(s) added from verified quotes; ' + m.discarded + ' AI quote(s) discarded because they did not match the document text.';
+      if (m.truncated) msg += '\nOnly the first ' + AI_CHAR_LIMIT.toLocaleString('en-US') + ' characters were sent to the AI.';
+      showNotice(msg, 'ok');
+    }).catch(function (e) {
+      finishAnalysis(a);
+      showNotice('AI assist failed: ' + (e && e.message ? e.message : 'unknown error') + ' Showing rules-based results only.', 'error');
+    }).then(function () {
+      busy = false; $('btnAnalyze').disabled = false; hideProgress();
+    });
+  }
+
+  function openProfile(first) {
+    var form = $('profileForm');
+    form.textContent = '';
+    PROFILE_SPEC.forEach(function (s) {
+      var id = 'pf_' + s.key;
+      var input;
+      if (s.textarea) input = h('textarea', { id: id, rows: '2' });
+      else if (s.type === 'select') {
+        input = h('select', { id: id }, s.options.map(function (o) { return h('option', { value: o, text: o === '' ? 'Not answered' : o }); }));
+      } else input = h('input', { id: id, type: s.type || 'text', step: s.step || 'any', autocomplete: 'off' });
+      input.value = profileState[s.key] || '';
+      form.appendChild(h('div', { class: 'field' }, [
+        h('label', { for: id, text: s.label + (s.required ? ' *' : '') }),
+        input,
+        s.hint ? h('div', { class: 'hint', text: s.hint }) : null,
+        h('div', { class: 'err', id: 'err_' + s.key })
+      ]));
+    });
+    $('profileIntro').textContent = first
+      ? 'First-time setup: no company details are pre-filled. Enter only what is true for your company. You can change this at any time.'
+      : 'Every field starts empty. Fill in only what is true for your company. Values are saved in this browser only.';
+    $('profileErrors').textContent = '';
+    $('profileOverlay').classList.remove('hidden');
+  }
+
+  function readProfileForm() {
+    var p = {};
+    PROFILE_SPEC.forEach(function (s) { p[s.key] = $('pf_' + s.key).value; });
+    return p;
+  }
+
+  function onSaveProfile() {
+    var p = readProfileForm();
+    PROFILE_SPEC.forEach(function (s) { $('err_' + s.key).textContent = ''; });
+    var res = saveProfile(p);
+    if (!res.ok) {
+      Object.keys(res.errors).forEach(function (k) {
+        if (k === '_') $('profileErrors').textContent = res.errors[k];
+        else if ($('err_' + k)) $('err_' + k).textContent = res.errors[k];
+      });
+      return false;
+    }
+    PROFILE_KEYS.forEach(function (k) { profileState[k] = String(p[k] || '').trim(); });
+    if (current) { reCheck(current, profileState); renderAll(); }
+    else renderDraft();
+    $('profileOverlay').classList.add('hidden');
+    showNotice('Company profile saved in this browser.', 'ok');
+    return true;
+  }
+
+  function openAi() {
+    var sel = $('aiModel');
+    sel.textContent = '';
+    MODELS.forEach(function (m) { sel.appendChild(h('option', { value: m, text: m })); });
+    sel.value = prefs.model;
+    $('aiKey').value = memoryKey;
+    $('aiStatus').textContent = memoryKey ? 'A key is loaded for this session only.' : 'No key loaded.';
+    $('aiOverlay').classList.remove('hidden');
+  }
+
+  // ---------- wiring ----------
+  function wire() {
+    $('dropzone').addEventListener('click', function () { $('fileInput').click(); });
+    $('dropzone').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('fileInput').click(); } });
+    $('dropzone').addEventListener('dragover', function (e) { e.preventDefault(); });
+    $('dropzone').addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+    $('fileInput').addEventListener('change', function (e) { if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]); e.target.value = ''; });
+    $('rfpText').addEventListener('input', function () { pendingDoc = null; setSourceInfo(); });
+    $('btnAnalyze').addEventListener('click', onAnalyze);
+    $('filterSelect').addEventListener('change', renderChecklist);
+    $('btnCsv').addEventListener('click', function () {
+      if (!current) return;
+      download('BidForge_requirement_checklist.csv', 'text/csv;charset=utf-8', buildCsv(current));
+    });
+    $('btnDoc').addEventListener('click', function () {
+      if (!current) return;
+      var secs = buildDraftSections(current, profileState).map(function (s) {
+        var v = Object.prototype.hasOwnProperty.call(currentEdits, s.id) ? currentEdits[s.id] : s.body;
+        return { heading: s.heading, body: v };
+      });
+      download('BidForge_draft_response.html', 'text/html;charset=utf-8', buildDocHtml('Draft response', secs));
+    });
+    $('btnPrint').addEventListener('click', function () { window.print(); });
+    $('btnResetDraft').addEventListener('click', function () {
+      currentEdits = {};
+      if (current) saveEdits(current.hash, currentEdits);
+      renderDraft();
+    });
+    document.querySelectorAll('.tab').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+    });
+    $('btnProfile').addEventListener('click', function () { openProfile(false); });
+    $('btnHelp').addEventListener('click', function () { $('helpOverlay').classList.remove('hidden'); });
+    $('btnHelpClose').addEventListener('click', function () { $('helpOverlay').classList.add('hidden'); });
+    $('btnProfileCancel').addEventListener('click', function () { $('profileOverlay').classList.add('hidden'); });
+    $('btnProfileSave').addEventListener('click', onSaveProfile);
+    $('btnEraseProfile').addEventListener('click', function () {
+      if (!window.confirm || !window.confirm('Erase the saved company profile from this browser?')) return;
+      if (!eraseProfile()) { $('profileErrors').textContent = 'Could not erase the saved profile.'; return; }
+      PROFILE_KEYS.forEach(function (k) { profileState[k] = ''; });
+      openProfile(true);
+      showNotice('Saved profile erased.', 'info');
+    });
+    $('btnAi').addEventListener('click', openAi);
+    $('btnAiClose').addEventListener('click', function () { $('aiOverlay').classList.add('hidden'); });
+    $('btnAiSave').addEventListener('click', function () {
+      var k = $('aiKey').value.trim();
+      if (!k) { $('aiStatus').textContent = 'Enter a key first.'; return; }
+      memoryKey = k;
+      prefs.model = $('aiModel').value;
+      if (!savePrefs(prefs)) $('aiStatus').textContent = 'Model choice could not be saved (storage unavailable). Key is loaded for this session.';
+      else $('aiStatus').textContent = 'Key loaded for this session only. It is not saved anywhere.';
+    });
+    $('btnAiClear').addEventListener('click', function () {
+      memoryKey = '';
+      $('aiKey').value = '';
+      $('aiStatus').textContent = 'Key forgotten. No key loaded.';
+    });
+    $('useAi').addEventListener('change', function () {
+      prefs.useAi = $('useAi').checked;
+      if (!savePrefs(prefs)) showNotice('Setting could not be saved to browser storage.', 'error');
+    });
+  }
+
+  function init() {
+    $('useAi').checked = !!prefs.useAi;
+    if (profileLoad.error) showNotice(profileLoad.error, 'error');
+    wire();
+    setSourceInfo();
+    renderAll();
+    if (!profileState.legalName) openProfile(true);
+  }
+
+  // Expose pure functions for testing (no key material, no state).
+  window.BidForge = {
+    linesFromText: linesFromText, groupPdfItems: groupPdfItems, mergeWrapped: mergeWrapped,
+    analyzeDocument: analyzeDocument, checkItem: checkItem, findAmounts: findAmounts, findDates: findDates,
+    parseMoney: parseMoney, buildCsv: buildCsv, buildDraftSections: buildDraftSections, buildDocHtml: buildDocHtml,
+    aiAssist: aiAssist, mergeAi: mergeAi, saveProfile: saveProfile, loadProfile: loadProfile,
+    savePrefs: savePrefs, loadPrefs: loadPrefs, loadEdits: loadEdits, saveEdits: saveEdits,
+    extractPdf: extractPdf, reCheck: reCheck, PROFILE_KEYS: PROFILE_KEYS
+  };
+
+  init();
+})();
+</script>
+</body>
+</html>
